@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Video Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>P2P Video Chat</h1>
+    
+    <!-- Room Input Modal -->
+    <div id="room-modal" class="modal">
+      <div class="modal-content">
+        <h2>Enter Room Name</h2>
+        <input type="text" id="room-input" placeholder="Room name..." />
+        <button id="join-btn">Join Room</button>
+        <p id="room-error" class="error hidden"></p>
+      </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Error</h2>
+        <p id="error-message"></p>
+        <button id="error-ok-btn">OK</button>
+      </div>
+    </div>
+
+    <!-- Video Chat Interface -->
+    <div id="video-container" class="hidden">
+      <div class="video-wrapper">
+        <div class="video-box">
+          <video id="local-video" autoplay muted playsinline></video>
+          <p class="video-label">You</p>
+        </div>
+        <div class="video-box">
+          <video id="remote-video" autoplay playsinline></video>
+          <p class="video-label" id="remote-label">Waiting for peer...</p>
+        </div>
+      </div>
+      <div class="info">
+        <p>Room: <span id="current-room"></span></p>
+        <p id="status">Waiting for another person to join...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
